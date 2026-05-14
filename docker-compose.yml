@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  pastebin:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: file:./data/dev.db
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
